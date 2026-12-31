@@ -1,6 +1,11 @@
 import os
 import streamlit as st
+import sys
+from pathlib import Path
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 from app.config import DOCUMENTS_DIR
 from app.rag.ingest import ingest_documents
 from app.agents.rag_agent import ask_agent
